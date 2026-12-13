@@ -9,6 +9,11 @@ on:
 jobs:
   renew-cert:
     runs-on: ubuntu-latest
+    container:
+      image: git.zedo.dev/intboat/act_runner:latest
+      credentials:
+        username: ${{ secrets.DOCKER_CONTAINER_REGISTRY_USERNAME }}
+        password: ${{ secrets.ACTIONS_TOKEN }}
     env:
       ACCESS_TOKEN: ${{ secrets.ACTIONS_TOKEN }}
     permissions:
